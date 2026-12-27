@@ -1,0 +1,27 @@
+version: '3.9'
+
+services:
+
+  mysql:
+    image: mysql:latest
+    container_name: db_container
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env}
+    ports:
+      - "3306:3306"
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: phpadmin_container
+    environment:
+      PMA_HOST: mysql
+    depends_on:
+      - mysql
+    ports:
+      - "8080:80"
+
+  nginx:
+    image: nginx:latest
+    container_name: web_container
+    ports:
+      - "8081:80"
